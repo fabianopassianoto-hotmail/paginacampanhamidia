@@ -1,0 +1,103 @@
+<t name="Cadastro de Mídia" t-name="website.cadastro_midia">
+    <t t-call="website.layout">
+        <t t-set="pageName" t-value="'cadastro_midia'"/>
+
+        <style>
+            .cm-page{background:#0a3d91;min-height:100vh;padding:60px 0;color:#fff;}
+            .cm-card{background:#fff;color:#0a3d91;border-radius:18px;padding:40px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);max-width:780px;margin:0 auto;}
+            .cm-card h2{font-weight:800;letter-spacing:-.5px;margin-bottom:8px;}
+            .cm-card .subtitle{color:#5a6b8a;margin-bottom:32px;}
+            .cm-card label{font-weight:600;color:#0a3d91;margin-bottom:6px;display:block;}
+            .cm-card .form-control,.cm-card .form-select{border:2px solid #e3e8f3;border-radius:10px;padding:10px 14px;transition:border-color .2s;width:100%;}
+            .cm-card .form-control:focus,.cm-card .form-select:focus{border-color:#a8d04a;box-shadow:0 0 0 3px rgba(168,208,74,.2);outline:none;}
+            .cm-card .row-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+            @media(max-width:640px){.cm-card .row-fields{grid-template-columns:1fr;}}
+            .cm-card .field{margin-bottom:18px;}
+            .cm-card .file-drop{border:2px dashed #c7d2e8;border-radius:12px;padding:30px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;display:block;}
+            .cm-card .file-drop:hover{border-color:#a8d04a;background:#f8fbf2;}
+            .cm-card .file-drop input[type=file]{display:none;}
+            .cm-card .file-name{margin-top:10px;font-size:.9rem;color:#0a3d91;font-weight:600;}
+            .cm-card .btn-submit{background:#a8d04a;color:#0a3d91;font-weight:700;border:0;padding:14px 32px;border-radius:999px;font-size:1rem;cursor:pointer;transition:transform .2s,background .2s;}
+            .cm-card .btn-submit:hover{background:#bde066;transform:translateY(-2px);}
+            .cm-card .btn-back{color:#5a6b8a;text-decoration:none;font-weight:600;}
+            .s_website_form_send{background:#a8d04a !important;color:#0a3d91 !important;border:0 !important;font-weight:700 !important;border-radius:999px !important;padding:14px 32px !important;}
+        </style>
+
+        <div class="cm-page">
+            <div class="container">
+                <div class="cm-card">
+                    <h2>Cadastrar Mídia</h2>
+                    <p class="subtitle">Adicione uma nova campanha que será exibida na home.</p>
+
+                    <form action="/website/form/" method="post" enctype="multipart/form-data"
+                          class="s_website_form"
+                          data-model_name="x_campanhamidia"
+                          data-success-mode="redirect"
+                          data-success-page="/">
+
+                        <div class="field">
+                            <label for="x_name">Nome da Campanha *</label>
+                            <input type="text" name="x_name" id="x_name" class="form-control s_website_form_input" required="required" placeholder="Ex.: Promoção de Verão"/>
+                        </div>
+
+                        <div class="row-fields">
+                            <div class="field">
+                                <label for="x_inicio">Início *</label>
+                                <input type="datetime-local" name="x_inicio" id="x_inicio" class="form-control s_website_form_input s_website_form_datetime" required="required"/>
+                            </div>
+                            <div class="field">
+                                <label for="x_fim">Fim *</label>
+                                <input type="datetime-local" name="x_fim" id="x_fim" class="form-control s_website_form_input s_website_form_datetime" required="required"/>
+                            </div>
+                        </div>
+
+                        <div class="row-fields">
+                            <div class="field">
+                                <label for="x_sequencia">Sequência</label>
+                                <input type="number" name="x_sequencia" id="x_sequencia" class="form-control s_website_form_input" value="10" min="1"/>
+                            </div>
+                            <div class="field">
+                                <label for="x_tempoexibicao">Tempo de exibição (segundos) *</label>
+                                <input type="number" name="x_tempoexibicao" id="x_tempoexibicao" class="form-control s_website_form_input" value="8" min="1" required="required"/>
+                            </div>
+                        </div>
+
+                        <div class="row-fields">
+                            <div class="field">
+                                <label for="x_situacao">Situação *</label>
+                                <select name="x_situacao" id="x_situacao" class="form-select s_website_form_input" required="required">
+                                    <option value="ativo">Ativo</option>
+                                    <option value="inativo">Inativo</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="x_tipomidia">Tipo de mídia *</label>
+                                <select name="x_tipomidia" id="x_tipomidia" class="form-select s_website_form_input" required="required">
+                                    <option value="imagem">Imagem</option>
+                                    <option value="video">Vídeo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!--<div class="field">-->
+                        <!--    <label>Arquivo da Mídia *</label>-->
+                        <!--    <label for="x_arquivo" class="file-drop">-->
+                        <!--        <div>📁 Clique para selecionar o arquivo</div>-->
+                        <!--        <div style="font-size:.8rem;color:#5a6b8a;margin-top:6px;">JPG, PNG ou MP4</div>-->
+                        <!--        <input type="file" name="x_arquivo" id="x_arquivo" class="s_website_form_input" accept="image/*,video/mp4" required="required" onchange="document.getElementById('cm-file-name').textContent=this.files[0]?this.files[0].name:'';"/>-->
+                        <!--        <div class="file-name" id="cm-file-name"/>-->
+                        <!--    </label>-->
+                        <!--</div>-->
+
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <a href="/" class="btn-back">← Voltar para a home</a>
+                            <button type="submit" class="btn btn-primary s_website_form_send">Cadastrar campanha</button>
+                        </div>
+
+                        <div class="s_website_form_result mt-3"/>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </t>
+</t>
